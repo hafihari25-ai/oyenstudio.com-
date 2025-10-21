@@ -1,9 +1,10 @@
 import React, { useState, useCallback } from 'react';
 import { Sidebar } from './components/Sidebar';
 import { JournalPreview } from './components/JournalPreview';
-import type { CustomizationState, Theme, AudienceProfile } from './types';
+import type { CustomizationState, Theme, AudienceProfile, PrintSettings } from './types';
 import { THEMES, AUDIENCE_PROFILES } from './constants';
 import { generateInspirationalQuote } from './services/geminiService';
+import { PrintSettingsModal } from './components/PrintSettingsModal';
 
 const App: React.FC = () => {
   const [customization, setCustomization] = useState<CustomizationState>({
@@ -19,6 +20,13 @@ const App: React.FC = () => {
     endDate: '',
   });
   const [isGeneratingQuote, setIsGeneratingQuote] = useState(false);
+  const [printSettings, setPrintSettings] = useState<PrintSettings>({
+    includeCover: true,
+    includeDaily: true,
+    includeWeekly: true,
+  });
+  const [isPrintModalOpen, setIsPrintModalOpen] = useState(false);
+
 
   React.useEffect(() => {
     document.body.classList.remove('page-size-letter', 'page-size-a4');
@@ -114,8 +122,19 @@ const App: React.FC = () => {
         onDateChange={handleDateChange}
       />
       <main className="flex-1 p-4 md:p-8 overflow-auto bg-gray-200 flex items-center justify-center">
-        <JournalPreview {...customization} />
+        <JournalPreview 
+          {...customization} 
+          printSettings={printSettings}
+          onOpenPrintSettings={() => setIsPrintModalOpen(true)}
+        />
       </main>
+       {isPrintModalOpen && (
+        <PrintSettingsModal
+          settings={printSettings}
+          onSettingsChange={setPrintSettings}
+          onClose={() => setIsPrintModalOpen(false)}
+        />
+      )}
     </div>
   );
 };

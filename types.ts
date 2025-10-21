@@ -29,6 +29,12 @@ export interface AudienceProfile {
   prompts: Prompts;
 }
 
+export interface PrintSettings {
+  includeCover: boolean;
+  includeDaily: boolean;
+  includeWeekly: boolean;
+}
+
 export interface CustomizationState {
   title: string;
   subtitle: string;
