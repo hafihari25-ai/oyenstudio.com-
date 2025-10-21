@@ -1,0 +1,5 @@
+{
+  "name": "Mindful Journal Customizer",
+  "description": "A web tool to create and customize a personal or family mindful reflection journal. Users can select themes, customize prompts, define family members, and generate a printable journal.",
+  "requestFramePermissions": []
+}
